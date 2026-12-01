@@ -65,7 +65,7 @@
               <li>Travail en équipe</li>
             </ul>
             <p><a href="https://github.com/EzPijama-Info/Latice">Voir le code</a></p>
-          </article>
+            <button class="btn" data-open="fiche-latice">Voir la fiche</button>          </article>
 
           <article class="project">
             <h3>SAE Kathara</h3>
@@ -87,6 +87,8 @@
               <li>Git</li>
             </ul>
             <p><a href="https://github.com/MathiasG15/Kathara">Voir le code</a></p>
+            <p><a href="https://github.com/EzPijama-Info/Latice">Voir la fiche</a></p>
+
           </article>
 
           <article class="project">
@@ -102,6 +104,7 @@
               
             </ul>
             <p><a href="https://github.com/MathiasG15/SAE-tris">Voir le code</a></p>
+            <p><a href="https://github.com/EzPijama-Info/Latice">Voir la fiche</a></p>
           </article>
 
 
@@ -165,11 +168,57 @@
       </section>
 
     </div>
+
+
+
+
+
+
+<dialog id="fiche-latice" aria-labelledby="fiche-latice-titre">
+  <h3 id="fiche-latice-titre">SAE Latice : fiche récapitulative</h3>
+
+  <h4>Contexte</h4>
+  <p>TODO : SAE du BUT Informatique, équipe de X personnes, durée, objectif (jeu Latice en Java).</p>
+
+  <h4>Ma contribution</h4>
+  <p>Conception des classes et implémentation de la logique des règles du jeu. TODO : précise (placement des tuiles, validation des coups, points…).</p>
+
+  <h4>Compétences mobilisées</h4>
+  <ul>
+    <li>TODO : par ex. développer une application en Java (POO)</li>
+    <li>TODO : par ex. travailler en équipe avec Git</li>
+    <li>TODO : par ex. concevoir et tester les règles métier</li>
+  </ul>
+
+  <h4>Technologies</h4>
+  <ul class="tags">
+    <li>Java</li>
+    <li>Git</li>
+  </ul>
+
+  <button class="btn primary" data-close>Fermer</button>
+</dialog>
+
   </main>
 
   <footer>
     <div class="wrap">© 2026 Mathias</div>
   </footer>
+
+
+  <script>
+  document.querySelectorAll("[data-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.open).showModal();
+    });
+  });
+  document.querySelectorAll("dialog").forEach(dlg => {
+    dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+    // clic sur le fond = fermeture
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  });
+</script>
+
 
 </body>
 </html>
